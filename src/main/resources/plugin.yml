@@ -1,0 +1,10 @@
+name: MineageVipSlots
+version: '1.0.0'
+main: dev.debuffpvp.mineagevipslots.MineageVipSlotsPlugin
+author: DebuffPvP
+description: Lets players with permission join when the server is full.
+
+permissions:
+  mineagevipslots.join:
+    description: Allows joining when Spigot rejects a login because the server is full.
+    default: op
