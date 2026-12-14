@@ -11,3 +11,7 @@ The permission only overrides Spigot's full-server login rejection. Spigot still
 ## Build
 
 Run `mvn package` with JDK 8 or newer. Maven produces `target/MineageVipSlots.jar`.
+
+## License
+
+MineageVipSlots is licensed under the [GNU General Public License version 3 only](LICENSE) (GPL-3.0-only).
