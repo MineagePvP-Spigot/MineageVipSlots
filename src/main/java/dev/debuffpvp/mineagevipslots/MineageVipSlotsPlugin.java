@@ -4,6 +4,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerLoginEvent;
+import org.bukkit.permissions.Permissible;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MineageVipSlotsPlugin extends JavaPlugin implements Listener {
@@ -16,9 +17,13 @@ public final class MineageVipSlotsPlugin extends JavaPlugin implements Listener 
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerLogin(PlayerLoginEvent event) {
-        if (event.getResult() == PlayerLoginEvent.Result.KICK_FULL
-                && event.getPlayer().hasPermission(JOIN_PERMISSION)) {
+        if (canAdmit(event.getResult(), event.getPlayer())) {
             event.allow();
         }
+    }
+
+    static boolean canAdmit(PlayerLoginEvent.Result result, Permissible player) {
+        return result == PlayerLoginEvent.Result.KICK_FULL
+                && (player.isOp() || player.hasPermission(JOIN_PERMISSION));
     }
 }

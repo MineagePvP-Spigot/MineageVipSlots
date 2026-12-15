@@ -16,7 +16,7 @@ A proxy or host can enforce a separate limit before the login reaches Spigot.
 
 ## Installation
 
-Stop the server, place `MineageVipSlots.jar` in `plugins/`, and start the server. Operators receive `mineagevipslots.join` by default. Grant the same permission to any other players or ranks that should have access.
+Stop the server, place `MineageVipSlots.jar` in `plugins/`, and start the server. Operators can join a full server even if a permissions plugin sets `mineagevipslots.join` to false for them. Grant the same permission to any other players or ranks that should have access.
 
 ## Building from source
 
